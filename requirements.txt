@@ -1,0 +1,22 @@
+# Core dependencies
+python-dotenv==1.0.0
+openai==1.12.0
+
+# FastAPI and API dependencies
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+python-multipart==0.0.6
+
+# Email handling
+imapclient==3.0.1
+pyzmail36==1.0.5
+
+# Utilities
+colorama==0.4.6
+python-dateutil==2.8.2
+requests==2.31.0
+
+# Optional: For local LLM support
+# ollama-python==0.1.6
+

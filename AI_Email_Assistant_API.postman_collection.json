@@ -1,0 +1,488 @@
+{
+  "info": {
+    "name": "AI Email Assistant API",
+    "description": "Complete API collection for testing AI Email Assistant endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Status",
+      "item": [
+        {
+          "name": "Root - API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        },
+        {
+          "name": "Get Settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["settings"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Email Management",
+      "item": [
+        {
+          "name": "Fetch Unread Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"criteria\": \"UNSEEN\",\n  \"limit\": 20,\n  \"folder\": \"INBOX\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/emails/fetch",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "fetch"]
+            }
+          }
+        },
+        {
+          "name": "Fetch All Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"criteria\": \"ALL\",\n  \"limit\": 50,\n  \"folder\": \"INBOX\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/emails/fetch",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "fetch"]
+            }
+          }
+        },
+        {
+          "name": "Fetch Today's Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"criteria\": \"SINCE_TODAY\",\n  \"limit\": 50,\n  \"folder\": \"INBOX\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/emails/fetch",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "fetch"]
+            }
+          }
+        },
+        {
+          "name": "Get Email Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails/:email_id",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", ":email_id"],
+              "variable": [
+                {
+                  "key": "email_id",
+                  "value": "12345",
+                  "description": "Replace with actual email ID"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Folders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails/folders/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "folders", "list"]
+            }
+          }
+        },
+        {
+          "name": "Mark Email as Read",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails/:email_id/mark-read",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", ":email_id", "mark-read"],
+              "variable": [
+                {
+                  "key": "email_id",
+                  "value": "12345"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark Email as Unread",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/emails/:email_id/mark-unread",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", ":email_id", "mark-unread"],
+              "variable": [
+                {
+                  "key": "email_id",
+                  "value": "12345"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Email Categorization",
+      "item": [
+        {
+          "name": "Categorize Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 50\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/emails/categorize",
+              "host": ["{{baseUrl}}"],
+              "path": ["emails", "categorize"]
+            }
+          }
+        },
+        {
+          "name": "Get Categories Overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories"]
+            }
+          }
+        },
+        {
+          "name": "Get Primary Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"primary\",\n  \"date_filter\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories/primary/emails",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "primary", "emails"]
+            }
+          }
+        },
+        {
+          "name": "Get Primary Emails - Today",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"primary\",\n  \"date_filter\": \"today\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories/primary/emails",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "primary", "emails"]
+            }
+          }
+        },
+        {
+          "name": "Get Social Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"social\",\n  \"date_filter\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories/social/emails",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "social", "emails"]
+            }
+          }
+        },
+        {
+          "name": "Get Promotions Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"promotions\",\n  \"date_filter\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories/promotions/emails",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "promotions", "emails"]
+            }
+          }
+        },
+        {
+          "name": "Get Notifications Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"notifications\",\n  \"date_filter\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories/notifications/emails",
+              "host": ["{{baseUrl}}"],
+              "path": ["categories", "notifications", "emails"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Features",
+      "item": [
+        {
+          "name": "Summarize Specific Email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email_id\": \"12345\",\n  \"summarize_all\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ai/summarize",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "summarize"]
+            }
+          }
+        },
+        {
+          "name": "Summarize All Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"summarize_all\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ai/summarize",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "summarize"]
+            }
+          }
+        },
+        {
+          "name": "Draft Reply",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email_id\": \"12345\",\n  \"context\": \"Be professional and confirm the meeting for tomorrow at 2 PM\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ai/draft-reply",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "draft-reply"]
+            }
+          }
+        },
+        {
+          "name": "AI Query - Important Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What are my most important emails today?\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ai/query",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "query"]
+            }
+          }
+        },
+        {
+          "name": "AI Query - Urgent Actions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What emails need urgent attention?\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ai/query",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "query"]
+            }
+          }
+        },
+        {
+          "name": "Search Emails",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"emails from John about the project budget\",\n  \"in_category\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ai/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "search"]
+            }
+          }
+        },
+        {
+          "name": "Search in Primary Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"meeting invitations\",\n  \"in_category\": \"primary\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ai/search",
+              "host": ["{{baseUrl}}"],
+              "path": ["ai", "search"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
